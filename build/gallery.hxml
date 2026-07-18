@@ -1,0 +1,11 @@
+# Component gallery on the html5 backend.
+# The same sources compile against haxeui-openfl via gallery-ios.hxml, so
+# fidelity gaps surface per-component instead of at the end (spec 3.5 / 5.1).
+-cp shared
+-cp design
+-cp client/gallery
+-lib haxeui-core
+-lib haxeui-html5
+-main perplexica.gallery.Main
+-js out/gallery/app.js
+-dce full

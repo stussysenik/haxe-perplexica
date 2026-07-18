@@ -1,0 +1,9 @@
+{
+  "query": "mutation Start($q:String!,$c:String!,$m:String!,$o:String){startSearch(query:$q,chatId:$c,messageId:$m,optimizationMode:$o){sessionId status}}",
+  "variables": {
+    "q": "Compare SSE and WebSockets for streaming LLM output, and explain the tradeoffs",
+    "c": "4fbea761-ddf8-45af-94cb-15b5df6c3ed9",
+    "m": "26b1165e-59ec-4bb8-be3b-eb74f587ebff",
+    "o": "quality"
+  }
+}

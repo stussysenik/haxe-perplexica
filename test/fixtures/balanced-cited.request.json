@@ -1,0 +1,9 @@
+{
+  "query": "mutation Start($q:String!,$c:String!,$m:String!,$o:String){startSearch(query:$q,chatId:$c,messageId:$m,optimizationMode:$o){sessionId status}}",
+  "variables": {
+    "q": "Who created Elixir and why?",
+    "c": "837d1d68-7c2d-48c3-ad52-69ee423fa26f",
+    "m": "bd01ded0-21c0-4ef6-a036-ce9ce27af5c7",
+    "o": "balanced"
+  }
+}

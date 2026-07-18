@@ -1,0 +1,9 @@
+# Web app: HaxeUI on the html5 backend, emitted as static JS.
+-cp shared
+-cp design
+-cp client/web
+-lib haxeui-core
+-lib haxeui-html5
+-main perplexica.web.Main
+-js out/web/app.js
+-dce full

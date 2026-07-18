@@ -1,0 +1,12 @@
+# Type-check gate for the iOS backend (HaxeUI on OpenFL/Lime).
+# Catches OpenFL-backend API divergence on every `make check`, long before the
+# hxcpp/Xcode device build in milestone 5.
+-cp shared
+-cp design
+-cp client/gallery
+-lib haxeui-core
+-lib haxeui-openfl
+-lib lime
+-main perplexica.gallery.Main
+--no-output
+-js out/ios/typecheck.js

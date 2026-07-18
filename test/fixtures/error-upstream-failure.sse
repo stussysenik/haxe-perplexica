@@ -1,0 +1,12 @@
+event: connected
+data: {"session_id":"bc8aafd2-c863-4520-98b1-c1146fc3e93c"}
+
+event: block
+data: {"block":{"id":"518a4ef0-42df-4d23-b0bb-dc96978aa3bb","type":"research","subSteps":[]},"type":"block"}
+
+event: research_complete
+data: {"type":"research_complete"}
+
+event: error
+data: {"data":"Failed to generate answer","type":"error"}
+

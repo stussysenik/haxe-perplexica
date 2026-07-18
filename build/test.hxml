@@ -1,0 +1,6 @@
+# Core suites run on the interpreter: no target toolchain, no browser.
+-cp shared
+-cp test
+-lib utest
+-main perplexica.test.TestAll
+--interp

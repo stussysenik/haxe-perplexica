@@ -1,0 +1,9 @@
+{
+  "query": "mutation Start($q:String!,$c:String!,$m:String!,$o:String){startSearch(query:$q,chatId:$c,messageId:$m,optimizationMode:$o){sessionId status}}",
+  "variables": {
+    "q": "What is the Haxe programming language?",
+    "c": "7d51bf82-49c4-4375-a3ee-4caeb3a23b3e",
+    "m": "600082a5-3d95-4dfe-990b-2562d670bae0",
+    "o": "speed"
+  }
+}
