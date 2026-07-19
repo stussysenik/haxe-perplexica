@@ -1,8 +1,11 @@
-.PHONY: web gallery ios test typegate check clean
+.PHONY: web gallery ios test typegate check clean dev
 
 web:
 	haxe build/web.hxml
 	cp client/web/index.html out/web/index.html
+
+dev: web
+	node scripts/dev-server.js
 
 gallery:
 	haxe build/gallery.hxml
