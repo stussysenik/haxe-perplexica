@@ -11,7 +11,7 @@ Ordered; each task ends terminal-verified before the next starts. Backend for li
 - [x] 2.2 RFC-6902 subset applier; reduced-substeps-equal-final-recorded-state fixture test; invalid-pointer typed error.
 - [x] 2.3 Incremental SSE parser (chunk-split, CRLF/LF, keepalives, id/retry).
 - [x] 2.4 GraphQL client: typed builders/decoders for startSearch, library queries, chat delete/archive/trash/restore, mode-config mutations, providers; GraphQL-errors vs transport-errors distinction. Captured `test/fixtures/graphql/` (24 pairs) first — every operation family is wire-verified, not schema-derived. Proof: `make check` exit 0.
-- [ ] 2.5 Store: app-state model + pure reducer (user intents + search events); idempotent `(block_id, patch path)` last-write-wins application; full-recording reduction test + double-apply replay test.
+- [x] 2.5 Store: app-state model (`state/State.hx`) + pure reducer (`state/Store.hx`) over `Action = User(Intent) | Stream(SearchEvent)`; block-add deduped on server id, patches idempotent by construction, diagnostics deduped on identity so whole-state equality holds under replay. 25 tests; 5 mutants (dedup removed, redelivery-overwrites, problem-dedup removed, terminal guard removed, history unfiltered) each verified red. Proof: `make check` exit 0.
 - [ ] 2.6 Markdown/citation AST parser; hostile-input literalization tests. Proof for 2.1–2.6: `make test` exit 0; zero `Dynamic` in `shared/` public API (grep gate in `make check`).
 
 ## 3. Design system (capability: design-system)
