@@ -1,5 +1,10 @@
 # Core suites run on the interpreter: no target toolchain, no browser.
+# `design` is on the path because Tokens/Stylesheet are pure -- they import no
+# `haxe.ui`, so the token emitter is testable here without a backend. `Theme`
+# is the one design module that touches the toolkit, and it is covered by the
+# web/gallery/ios compiles instead.
 -cp shared
+-cp design
 -cp test
 -lib utest
 -main perplexica.test.TestAll

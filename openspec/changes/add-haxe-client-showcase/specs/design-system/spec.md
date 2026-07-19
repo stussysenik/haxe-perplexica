@@ -5,15 +5,19 @@ Design tokens, theming, and the reusable component library — defined once in H
 ## ADDED Requirements
 
 ### Requirement: Single-source design tokens
-The design system SHALL define all visual primitives — semantic color roles with light and dark values, type scale, spacing scale, radii, elevation, and motion durations/easings — as data in one Haxe module, and both target themes (HaxeUI CSS for html5, HaxeUI styles for OpenFL) SHALL be generated from it with no hand-edited theme values.
+The design system SHALL define all visual primitives — semantic color roles with light and dark values, type scale, spacing scale, radii, elevation, and motion durations/easings — as data in one Haxe module, and the HaxeUI stylesheet consumed by both backends SHALL be generated from it with no hand-edited theme values.
+
+HaxeUI resolves styles in `haxeui-core` and each backend applies the resolved `haxe.ui.styles.Style` to its own surface (`haxeui-html5` writes `element.style`; `haxeui-openfl` draws), so a single emitted stylesheet serves html5 and OpenFL. Emitting a per-backend theme would emit identical values twice, so the design system SHALL emit one sheet rather than one per target.
+
+Values SHALL be emitted fully resolved rather than as HaxeUI `$vars`, because `haxe.ui.styles.Parser` substitutes vars textually at parse time — a var is baked into a rule when that rule parses, so re-pointing it later restyles nothing.
 
 #### Scenario: Token change propagates to both targets
 - **WHEN** the accent color token value is changed and the project is rebuilt
-- **THEN** the web build's generated CSS and the iOS build's generated styles both reflect the new value with no other file edited
+- **THEN** the web build and the iOS build both reflect the new value with no file other than the token module edited
 
 #### Scenario: No orphan theme values
-- **WHEN** the generated theme outputs are inspected
-- **THEN** every color, size, and duration in them traces to a named token (verified by a check script grepping for raw literals in theme output sources)
+- **WHEN** the emitted stylesheet is inspected
+- **THEN** every color, size, and duration in it traces to a named token, verified on two independent nets: suite oracles that scan the emitted sheet against the token lists, and a `make tokengate` grep over the design sources for raw literals outside the token module
 
 ### Requirement: Runtime light and dark theming
 The design system SHALL support switching between light and dark themes at runtime without restart, SHALL default to the platform preference (`prefers-color-scheme` on web, trait collection on iOS), and SHALL persist a manual override in settings.

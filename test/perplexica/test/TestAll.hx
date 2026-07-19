@@ -13,6 +13,7 @@ class TestAll {
         runner.addCase(new TestGql());
         runner.addCase(new TestStore());
         runner.addCase(new TestMarkdown());
+        runner.addCase(new TestTokens());
         Report.create(runner);
         runner.run();
     }
