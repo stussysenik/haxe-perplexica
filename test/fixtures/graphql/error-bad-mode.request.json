@@ -1,0 +1,6 @@
+{
+  "query": "mutation R($m:String!){resetModeConfig(mode:$m){mode}}",
+  "variables": {
+    "m": "not-a-real-mode"
+  }
+}

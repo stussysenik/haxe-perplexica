@@ -1,0 +1,6 @@
+{
+  "query": "mutation M($id:ID!){archiveChat(id:$id){id title createdAt bookmarkedAt archivedAt trashedAt purgesAt}}",
+  "variables": {
+    "id": "0fffffff-0000-4000-8000-00000000c0de"
+  }
+}

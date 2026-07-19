@@ -21,6 +21,11 @@ class Fixtures {
         return sys.io.File.getContent('test/fixtures/$name.sse');
     }
 
+    /** The recorded response body for a GraphQL operation, byte for byte. */
+    public static function graphql(name:String):String {
+        return sys.io.File.getContent('test/fixtures/graphql/$name.response.json');
+    }
+
     /** Splits a transcript into `(eventName, dataPayload)` pairs, dropping keepalive comments. */
     public static function events(name:String):Array<{name:String, data:String}> {
         final out = [];

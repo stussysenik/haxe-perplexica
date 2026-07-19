@@ -1,0 +1,8 @@
+{
+  "query": "mutation U($m:String!,$i:Int!,$b:Int!){updateModeConfig(mode:$m,maxIterations:$i,budgetMs:$b){mode maxIterations budgetMs measuredEtaMs}}",
+  "variables": {
+    "m": "speed",
+    "i": 3,
+    "b": 9000
+  }
+}

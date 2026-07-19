@@ -1,0 +1,1 @@
+{"errors":[{"message":"Cannot query field \"thisFieldDoesNotExist\" on type \"Chat\". Did you mean \"id\"?","locations":[{"line":1,"column":11}]}]}

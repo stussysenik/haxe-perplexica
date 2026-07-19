@@ -1,0 +1,4 @@
+{
+  "query": "{modeConfigs{mode maxIterations budgetMs measuredEtaMs}}",
+  "variables": {}
+}

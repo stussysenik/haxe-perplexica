@@ -1,0 +1,1 @@
+{"errors":[{"message":"Argument \"id\" has invalid value $id.","locations":[{"line":1,"column":26}]},{"message":"Variable \"id\": Expected non-null, found null.","locations":[{"line":1,"column":12}]}]}

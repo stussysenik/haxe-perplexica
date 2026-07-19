@@ -1,0 +1,1 @@
+{"data":{"resetModeConfig":null},"errors":[{"message":"validation failed","path":["resetModeConfig"],"extensions":{"code":"validation_failed","fields":{"mode":"invalid mode \"not-a-real-mode\""}},"locations":[{"line":1,"column":24}]}]}

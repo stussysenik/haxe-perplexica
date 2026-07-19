@@ -11,6 +11,9 @@ import haxe.Json;
  *
  * `Dynamic` appears only inside this module. Nothing it returns exposes it.
  */
+// `Gql` decodes the same block shape out of a message's stored `responseBlocks`,
+// and reuses the primitive coercions below rather than growing a second copy.
+@:allow(perplexica.protocol.Gql)
 class Decode {
     /**
      * Decodes one event given the name from the SSE `event:` line and the

@@ -1,0 +1,6 @@
+{
+  "query": "query Messages($c:ID!){messages(chatId:$c){id messageId chatId query status createdAt responseBlocks}}",
+  "variables": {
+    "c": "7d51bf82-49c4-4375-a3ee-4caeb3a23b3e"
+  }
+}

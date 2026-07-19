@@ -1,0 +1,6 @@
+{
+  "query": "query Chat($id:ID!){chat(id:$id){id title}}",
+  "variables": {
+    "id": "00000000-0000-4000-8000-000000000000"
+  }
+}

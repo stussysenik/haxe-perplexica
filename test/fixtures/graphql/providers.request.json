@@ -1,0 +1,4 @@
+{
+  "query": "{providers{key health chatModels{key name} embeddingModels{key name}}}",
+  "variables": {}
+}

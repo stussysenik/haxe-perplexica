@@ -1,0 +1,4 @@
+{
+  "query": "{health{status version}}",
+  "variables": {}
+}

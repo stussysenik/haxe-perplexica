@@ -1,0 +1,1 @@
+{"data":{"modeConfigs":[{"budgetMs":7000,"maxIterations":2,"measuredEtaMs":null,"mode":"speed"},{"budgetMs":16000,"maxIterations":6,"measuredEtaMs":null,"mode":"balanced"},{"budgetMs":35000,"maxIterations":25,"measuredEtaMs":null,"mode":"quality"}]}}

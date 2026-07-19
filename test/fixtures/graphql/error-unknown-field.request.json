@@ -1,0 +1,4 @@
+{
+  "query": "{chats{id thisFieldDoesNotExist}}",
+  "variables": {}
+}

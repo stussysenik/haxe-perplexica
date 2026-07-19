@@ -1,0 +1,4 @@
+{
+  "query": "{bookmarkedChats{id title createdAt bookmarkedAt archivedAt trashedAt purgesAt}}",
+  "variables": {}
+}

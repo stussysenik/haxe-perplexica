@@ -1,0 +1,6 @@
+{
+  "query": "mutation R($m:String!){resetModeConfig(mode:$m){mode maxIterations budgetMs measuredEtaMs}}",
+  "variables": {
+    "m": "speed"
+  }
+}
