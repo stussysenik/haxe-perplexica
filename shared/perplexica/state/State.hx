@@ -25,6 +25,17 @@ enum abstract Mode(String) to String {
     var Speed = "speed";
     var Balanced = "balanced";
     var Quality = "quality";
+
+    /**
+     * Every mode, in selector order.
+     *
+     * Same self-enforcing-list idiom as `Tokens.colorRoles`: the selector builds
+     * its segments from this rather than declaring three of them, so adding a
+     * mode adds a segment instead of leaving one silently unreachable. The
+     * ordering is the selector's, which is why it lives with the enum rather
+     * than being rebuilt at each call site.
+     */
+    public static final all:Array<Mode> = [Speed, Balanced, Quality];
 }
 
 /**

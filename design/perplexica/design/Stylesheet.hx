@@ -55,8 +55,14 @@ class Stylesheet {
         return Std.string(value);
     }
 
-    static function px(value:Float):String {
+    /** Public because `ComponentStyles` emits lengths through the same seam. **/
+    public static function px(value:Float):String {
         return num(value) + "px";
+    }
+
+    /** A themed role as the hex literal this mode uses. **/
+    public static function color(role:Themed, mode:ThemeMode):String {
+        return hex(resolve(role, mode));
     }
 
     /** `filter: drop-shadow(distance, angle, color, alpha, blurX, blurY, strength, quality, inner)`. **/
@@ -70,13 +76,22 @@ class Stylesheet {
     public static final SHEET_NAME:String = "perplexica-tokens";
 
     /**
-        Builds the full stylesheet for `mode`.
+        Builds the full stylesheet for `mode`: token rules, then the component
+        rules from `ComponentStyles`.
 
-        Only token-derived rules live here. Component rules arrive with their
-        components and are emitted the same way, so the no-raw-literals gate
-        holds across the whole design layer.
+        Composed here rather than parsed as a second sheet so that there stays
+        exactly one entry point. The orphan-value oracles scan whatever this
+        returns, so the component layer inherited all three of them the moment
+        it was concatenated -- no per-component test wiring, and a hand-typed
+        value in a component rule fails the same assertion a hand-typed token
+        would.
     **/
     public static function emit(mode:ThemeMode):String {
+        return tokenRules(mode) + "\n" + ComponentStyles.emit(mode);
+    }
+
+    /** The token-derived rules: surfaces, text roles, accents, elevation, motion. **/
+    static function tokenRules(mode:ThemeMode):String {
         inline function c(role:Themed):String {
             return hex(resolve(role, mode));
         }

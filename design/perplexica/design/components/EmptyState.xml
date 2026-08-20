@@ -1,0 +1,5 @@
+<!-- Structure only; style classes come from `StyleClass` in the code-behind. -->
+<vbox>
+    <label id="titleLabel" />
+    <label id="bodyLabel" />
+</vbox>

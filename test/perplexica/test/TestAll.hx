@@ -14,6 +14,7 @@ class TestAll {
         runner.addCase(new TestStore());
         runner.addCase(new TestMarkdown());
         runner.addCase(new TestTokens());
+        runner.addCase(new TestComponentStyles());
         Report.create(runner);
         runner.run();
     }

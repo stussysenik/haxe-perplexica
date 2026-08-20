@@ -1,0 +1,10 @@
+<!--
+    Structure only. Style classes are applied in the code-behind from
+    `StyleClass`, because XML cannot reference a Haxe constant and spelling
+    "pplx-card-title" here would reintroduce exactly the two-strings-that-must-
+    agree bug that `StyleClass` exists to remove.
+-->
+<vbox>
+    <label id="titleLabel" />
+    <label id="bodyLabel" />
+</vbox>
